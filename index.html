@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Library Management System</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header>
+    <h1>📚 Library Management System</h1>
+    <nav>
+      <button onclick="showSection('books')">Books</button>
+      <button onclick="showSection('members')">Members</button>
+      <button onclick="showSection('borrow')">Borrow/Return</button>
+    </nav>
+  </header>
+
+  <main>
+    <!-- BOOK SECTION -->
+    <section id="books" class="active">
+      <h2>Book Management</h2>
+      <div class="form-container">
+        <input type="text" id="bookTitle" placeholder="Book Title">
+        <input type="text" id="bookAuthor" placeholder="Author">
+        <input type="text" id="bookId" placeholder="Book ID">
+        <button onclick="addBook()">Add Book</button>
+      </div>
+      <input type="text" id="bookSearch" placeholder="Search books..." onkeyup="searchBooks()">
+      <table id="bookTable">
+        <thead>
+          <tr>
+            <th>Book ID</th><th>Title</th><th>Author</th><th>Action</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </section>
+
+    <!-- MEMBER SECTION -->
+    <section id="members">
+      <h2>Member Management</h2>
+      <div class="form-container">
+        <input type="text" id="memberName" placeholder="Member Name">
+        <input type="text" id="memberId" placeholder="Member ID">
+        <button onclick="addMember()">Add Member</button>
+      </div>
+      <table id="memberTable">
+        <thead>
+          <tr>
+            <th>Member ID</th><th>Name</th><th>Action</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </section>
+
+    <!-- BORROW SECTION -->
+    <section id="borrow">
+      <h2>Borrow / Return Books</h2>
+      <div class="form-container">
+        <input type="text" id="borrowBookId" placeholder="Book ID">
+        <input type="text" id="borrowMemberId" placeholder="Member ID">
+        <button onclick="borrowBook()">Borrow</button>
+        <button onclick="returnBook()">Return</button>
+      </div>
+      <table id="borrowTable">
+        <thead>
+          <tr>
+            <th>Book ID</th><th>Member ID</th><th>Status</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </section>
+  </main>
+
+  <footer>
+    <p>Made with ❤️ by Abhi | Library Management System</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
